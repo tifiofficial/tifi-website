@@ -237,7 +237,7 @@ function preview(a,code,container,social=false){
  const v=document.createElement('video')
  v.loop=true;v.muted=true;v.defaultMuted=true;v.playsInline=true
  v.preload='none';v.src=code+'.mp4'
- if(!social&&v.src.startsWith('http'))v.src+=code==='oxTQGdUesFo'?'?v=capri-hd1':'?v=yacht2'
+ if(!social&&v.src.startsWith('http'))v.src+=code==='oxTQGdUesFo'?'?v=capri-hd1':'?v=anguilla-hd1'
  v.setAttribute('aria-hidden','true')
  if(!social)v.poster=container.querySelector('img').src
  container.append(v)
