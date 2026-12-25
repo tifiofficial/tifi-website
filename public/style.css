@@ -178,11 +178,11 @@ footer{flex-direction:column}
 .sound-glow,.intro{pointer-events:none;position:fixed;inset:0}
 .sound-glow{z-index:-1;background:radial-gradient(ellipse 54% 66% at 18% 42%,#0799e272,transparent),radial-gradient(ellipse 53% 70% at 85% 74%,#17b9e25c,transparent);opacity:0;transition:opacity .8s,transform .4s ease-out}
 .sound-glow.lit{opacity:calc(.24 + .52 * var(--bass,.5));transform:translateX(var(--drift,0)) scale(calc(1.07 + .11 * var(--bass,.5)));transition-duration:.22s,.4s}
-.intro{display:grid;place-items:center;z-index:15;background:radial-gradient(ellipse at 50% 58%,#105c92,#0a2b49 58%,#091e35);animation:openStage 1.8s both}
-.intro img{grid-area:1/1;width:clamp(228px,32vw,470px);filter:brightness(0) invert(1)}
-.intro img:only-child{clip-path:inset(0 0 41%);translate:-2.3% 8.5%;transform-origin:52.3% 41.5%;animation:markIn .75s cubic-bezier(.2,.8,.25,1) both}
-@keyframes markIn{from{opacity:0;transform:scale(.78) translateY(9%)}to{opacity:1;transform:scale(.9)}}
-@keyframes openStage{0%,58%{opacity:1}100%{opacity:0;visibility:hidden}}
+.intro{display:grid;place-items:center;z-index:15;background:radial-gradient(ellipse at 50% 58%,#105c92,#0a2b49 58%,#091e35)}
+.intro.dissolving{animation:openStage .85s 1.22s ease-in-out forwards}
+.intro canvas{width:clamp(410.4px,57.6vw,846px);max-width:none;position:absolute;animation:markIn .55s cubic-bezier(.2,.8,.25,1) both}
+@keyframes markIn{from{opacity:0;transform:scale(.88) translateY(4%)}to{opacity:1;transform:none}}
+@keyframes openStage{to{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
  .hero img{scale:1.035;translate:var(--mx,0%) calc(var(--my,0%) + var(--scroll,0px));transition:translate .62s cubic-bezier(.18,.72,.22,1),opacity .9s,transform 1.3s}
  .hero.alt img:first-child{transform:scale(1.05)}

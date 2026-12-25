@@ -445,6 +445,68 @@ if(!reduced.matches&&'IntersectionObserver' in window){
  const updates=new MutationObserver(watch)
  for(const id of ['.tiles','#picks','#videos'])updates.observe($(id),{childList:true})
 }
+// Sample only the T from the cleaned lockup. Erase each small patch as its
+// particles lift away, keeping the untouched edge sharp at device resolution.
+function dissolveMark(curtain,logo,finish){
+ const w=Math.round(Math.min(470,Math.max(228,innerWidth*.32))*.9)
+ const scale=Math.min(2,devicePixelRatio||1)
+ const mask=document.createElement('canvas')
+ mask.width=Math.round(w*scale)
+ mask.height=Math.floor(mask.width*.295)
+ const ink=mask.getContext('2d')
+ ink.drawImage(logo,0,0,mask.width,mask.width/2)
+ ink.globalCompositeOperation='source-in'
+ ink.fillStyle='white'
+ ink.fillRect(0,0,mask.width,mask.height)
+ const pixels=ink.getImageData(0,0,mask.width,mask.height).data
+ const canvas=document.createElement('canvas')
+ canvas.width=mask.width*2
+ canvas.height=mask.width
+ const ctx=canvas.getContext('2d')
+ ctx.scale(scale,scale)
+ ctx.translate(w*.477,w*.2925)
+ ctx.fillStyle='white'
+ const dust=[]
+ const step=Math.max(2,Math.round(w*scale/150))
+ for(let y=0;y<mask.height;y+=step){
+  for(let x=0;x<mask.width;x+=step){
+   const alpha=pixels[4*(y*mask.width+x)+3]/255
+   if(alpha<.1)continue
+   const u=x/mask.width,v=y/mask.height
+   const noise=.042*Math.sin(v*12+u*9)+.11*Math.random()
+   dust.push({x,y,alpha,at:560+690*(1-u+.11*v+noise),
+    dx:w*(.08+.37*Math.random()),dy:w*(Math.random()*.32-.28),
+    size:step/scale*(.35+.8*Math.random()),life:400+Math.random()*350})
+  }
+ }
+ dust.sort((a,b)=>a.at-b.at)
+ curtain.append(canvas)
+ const start=performance.now()
+ let released=0
+ function draw(now){
+  if(!curtain.isConnected)return
+  const t=now-start
+  if(t>=2100||reduced.matches)return finish()
+  while(released<dust.length&&dust[released].at<=t){
+   const p=dust[released++]
+   ink.clearRect(p.x,p.y,step,step)
+  }
+  ctx.clearRect(-w,-w,w*3,w*2)
+  ctx.globalAlpha=Math.max(0,Math.min(1,(1400-t)/160))
+  ctx.drawImage(mask,0,0,w,w*.295)
+  for(let i=0;i<released;i++){
+   const p=dust[i],a=(t-p.at)/p.life
+   if(a>=1)continue
+   const s=p.size*(1-a*.85)
+   ctx.globalAlpha=p.alpha*(1-a*a)
+   ctx.fillRect(p.x/scale+p.dx*a*(.5+.5*a),p.y/scale+p.dy*a-0.06*w*a*a,s,s)
+  }
+  requestAnimationFrame(draw)
+ }
+ curtain.classList.add('dissolving')
+ draw(start)
+}
+
 function intro(){
  if(reduced.matches||(location.hash&&location.hash!=='#home')||scrollY>15)return
  const curtain=document.createElement('div')
@@ -456,13 +518,15 @@ function intro(){
   for(const event of ['pointerdown','wheel','keydown','scroll'])window.removeEventListener(event,finish)
  }
  for(const event of ['pointerdown','wheel','keydown','scroll'])window.addEventListener(event,finish,{once:true,passive:true})
- setTimeout(finish,1950)
+ setTimeout(finish,3000)
  brandAsset('logo').then(src=>{
   if(!curtain.isConnected)return
   const symbol=new Image()
   symbol.src=src
   symbol.alt=''
-  curtain.append(symbol)
+  return symbol.decode().then(()=>{
+   if(curtain.isConnected)dissolveMark(curtain,symbol,finish)
+  })
  }).catch(finish)
 }
 intro()
