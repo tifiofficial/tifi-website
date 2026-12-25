@@ -181,7 +181,7 @@ footer{flex-direction:column}
 .intro{display:grid;place-items:center;z-index:15;background:radial-gradient(ellipse at 50% 58%,#105c92,#0a2b49 58%,#091e35)}
 .intro.dissolving{animation:openStage 1.19s 1.48s ease-in-out forwards}
 .intro canvas{width:clamp(410.4px,57.6vw,846px);max-width:none;position:absolute;animation:markIn .55s cubic-bezier(.2,.8,.25,1) both}
-@keyframes markIn{from{opacity:0;transform:scale(.88) translateY(4%)}to{opacity:.72;transform:none}}
+@keyframes markIn{from{opacity:0;transform:scale(.88) translateY(4%)}to{opacity:1;transform:none}}
 @keyframes openStage{to{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
  .hero img{scale:1.035;translate:var(--mx,0%) calc(var(--my,0%) + var(--scroll,0px));transition:translate .62s cubic-bezier(.18,.72,.22,1),opacity .9s,transform 1.3s}

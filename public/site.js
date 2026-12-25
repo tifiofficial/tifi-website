@@ -500,7 +500,7 @@ function dissolveMark(curtain,logo,finish){
    const p=dust[i],a=(t-p.at)/p.life
    if(a>=1)continue
    const s=p.size*(1-a*.85)
-   ctx.globalAlpha=p.alpha*(1-a*a)
+   ctx.globalAlpha=.72*p.alpha*(1-a*a)
    ctx.fillRect(p.x/scale+p.dx*a*(.5+.5*a),p.y/scale+p.dy*a-0.06*w*a*a,s,s)
   }
   requestAnimationFrame(draw)
