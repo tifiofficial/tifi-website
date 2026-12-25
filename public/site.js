@@ -206,14 +206,13 @@ function bindPreview(card,target,start,stop,social=false){
     return start()
    }
    if(!auto)return state.stop()
-   if(social)return start()
    // Let the artwork show before and after each mobile preview.
    if(delay||finish)return
    delay=setTimeout(()=>{
     delay=0
     start()
     finish=setTimeout(()=>{state.dismissed=true;state.stop()},5000)
-   },1000)
+   },social?0:1000)
   }
  }
  playback.set(target,state)
@@ -238,7 +237,7 @@ function preview(a,code,container,social=false){
  const v=document.createElement('video')
  v.loop=true;v.muted=true;v.defaultMuted=true;v.playsInline=true
  v.preload='none';v.src=code+'.mp4'
- if(!social&&v.src.startsWith('http'))v.src+='?v=yacht2'
+ if(!social&&v.src.startsWith('http'))v.src+=code==='oxTQGdUesFo'?'?v=capri-hd1':'?v=yacht2'
  v.setAttribute('aria-hidden','true')
  if(!social)v.poster=container.querySelector('img').src
  container.append(v)
