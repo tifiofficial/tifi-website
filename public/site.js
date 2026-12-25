@@ -191,12 +191,29 @@ function syncPreviews(){
  }
 }
 function bindPreview(card,target,start,stop,social=false){
- const state={visible:false,hover:false,focus:false,dismissed:false,stop,
+ let delay=0,finish=0
+ function cancelTimedPreview(){
+  clearTimeout(delay);clearTimeout(finish)
+  delay=finish=0
+ }
+ const state={visible:false,hover:false,focus:false,dismissed:false,stop(){cancelTimedPreview();stop()},
   sync(){
    const scrollPreview=social?touchOnly.matches&&navigator.maxTouchPoints>0:mobile.matches
    const auto=scrollPreview&&!reduced.matches&&state.visible
-   if(!document.hidden&&!menu.open&&!viewer.open&&!state.dismissed&&(state.hover||(!social&&state.focus)||auto))start()
-   else stop()
+   if(document.hidden||menu.open||viewer.open||state.dismissed)return state.stop()
+   if(state.hover||(!social&&state.focus)){
+    cancelTimedPreview()
+    return start()
+   }
+   if(!auto)return state.stop()
+   if(social)return start()
+   // Let the artwork show before and after each mobile preview.
+   if(delay||finish)return
+   delay=setTimeout(()=>{
+    delay=0
+    start()
+    finish=setTimeout(()=>{state.dismissed=true;state.stop()},5000)
+   },1000)
   }
  }
  playback.set(target,state)
@@ -208,8 +225,8 @@ function bindPreview(card,target,start,stop,social=false){
  card.onpointerleave=()=>{state.hover=false;state.sync()}
  card.onfocus=()=>{state.focus=card.matches(':focus-visible');state.dismissed=false;state.sync()}
  card.onblur=()=>{state.focus=false;state.sync()}
- card.onkeydown=e=>{if(e.key==='Escape'){state.dismissed=true;stop()}}
- card.onclick=stop
+ card.onkeydown=e=>{if(e.key==='Escape'){state.dismissed=true;state.stop()}}
+ card.onclick=state.stop
 }
 for(const query of [mobile,touchOnly,reduced])query.addEventListener('change',syncPreviews)
 document.addEventListener('visibilitychange',syncPreviews)
@@ -223,6 +240,7 @@ function preview(a,code,container,social=false){
  v.preload='none';v.src=code+'.mp4'
  if(!social&&v.src.startsWith('http'))v.src+='?v=yacht2'
  v.setAttribute('aria-hidden','true')
+ if(!social)v.poster=container.querySelector('img').src
  container.append(v)
  let active=false
  function stop(){
@@ -342,8 +360,11 @@ function showSets(){
   card.innerHTML='<div class="still"><img alt=""></div><div><span></span></div>'
   const pic=card.querySelector('img')
   pic.src=localCovers.has(id)?id+'.jpg':'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'
-  if(filmedSets.has(id)&&pic.src.startsWith('http'))pic.src+='?v=yacht2'
-  pic.onerror=()=>{pic.onerror=null;pic.src='blue.jpg';pic.style.objectPosition='50% 20%'}
+  if(localCovers.has(id)&&pic.src.startsWith('http'))pic.src+='?v=yt-cover1'
+  pic.onerror=()=>{
+   pic.onerror=null
+   pic.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'
+  }
   setPreview(card,id)
   card.querySelector('span').textContent=title
   return card
