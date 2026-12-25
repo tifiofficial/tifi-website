@@ -485,7 +485,9 @@ function dissolveMark(curtain,logo,finish){
  let released=0
  function draw(now){
   if(!curtain.isConnected)return
-  const t=now-start
+  // Keep the entrance brisk and stretch only the particle dissolve.
+  const elapsed=now-start
+  const t=elapsed<=560?elapsed:560+(elapsed-560)/1.4
   if(t>=2100||reduced.matches)return finish()
   while(released<dust.length&&dust[released].at<=t){
    const p=dust[released++]
@@ -518,7 +520,7 @@ function intro(){
   for(const event of ['pointerdown','wheel','keydown','scroll'])window.removeEventListener(event,finish)
  }
  for(const event of ['pointerdown','wheel','keydown','scroll'])window.addEventListener(event,finish,{once:true,passive:true})
- setTimeout(finish,3000)
+ setTimeout(finish,3700)
  brandAsset('logo').then(src=>{
   if(!curtain.isConnected)return
   const symbol=new Image()
