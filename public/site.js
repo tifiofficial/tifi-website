@@ -482,9 +482,9 @@ function dissolveMark(curtain,logo,finish){
  const scale=Math.min(2,devicePixelRatio||1)
  const mask=document.createElement('canvas')
  mask.width=Math.round(w*scale)
- mask.height=Math.floor(mask.width*.295)
+ mask.height=Math.round(mask.width*.56*logo.naturalHeight/logo.naturalWidth)
  const ink=mask.getContext('2d')
- ink.drawImage(logo,0,0,mask.width,mask.width/2)
+ ink.drawImage(logo,mask.width*.22,0,mask.width*.56,mask.height)
  ink.globalCompositeOperation='source-in'
  ink.fillStyle='white'
  ink.fillRect(0,0,mask.width,mask.height)
@@ -494,7 +494,7 @@ function dissolveMark(curtain,logo,finish){
  canvas.height=mask.width
  const ctx=canvas.getContext('2d')
  ctx.scale(scale,scale)
- ctx.translate(w*.477,w*.2925)
+ ctx.translate(w*.5,(w-mask.height/scale)/2)
  ctx.fillStyle='white'
  const dust=[]
  const step=Math.max(2,Math.round(w*scale/150))
@@ -525,7 +525,7 @@ function dissolveMark(curtain,logo,finish){
   }
   ctx.clearRect(-w,-w,w*3,w*2)
   ctx.globalAlpha=Math.max(0,Math.min(1,(1400-t)/160))
-  ctx.drawImage(mask,0,0,w,w*.295)
+  ctx.drawImage(mask,0,0,w,mask.height/scale)
   for(let i=0;i<released;i++){
    const p=dust[i],a=(t-p.at)/p.life
    if(a>=1)continue
