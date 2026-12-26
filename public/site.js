@@ -5,6 +5,18 @@ $('#open').onclick=()=>menu.showModal()
 menu.onclick=()=>menu.close()
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.x'))viewer.close()}
 function view(html){$('#inside').innerHTML=html;viewer.showModal()}
+for(const link of document.querySelectorAll('.event-photos a,.event-poster')){
+ link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  const image=new Image()
+  image.className='event-full'
+  image.alt=link.querySelector('img').alt
+  image.src=link.href
+  $('#inside').replaceChildren(image)
+  viewer.showModal()
+ })
+}
 const hero=$('.hero')
 hero.onclick=()=>hero.classList.toggle('alt')
 let start
