@@ -5,7 +5,7 @@ $('#open').onclick=()=>menu.showModal()
 menu.onclick=()=>menu.close()
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.x'))viewer.close()}
 function view(html){$('#inside').innerHTML=html;viewer.showModal()}
-for(const link of document.querySelectorAll('.event-photos a,.event-poster')){
+for(const link of document.querySelectorAll('.event-media a:not(.event-reel)')){
  link.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
   event.preventDefault()
@@ -269,6 +269,24 @@ function preview(a,code,container,social=false){
  bindPreview(a,container,start,stop,social)
  v.onerror=stop
 }
+const recap=$('.event-reel')
+preview(recap,'madrid-race-weekend',recap,true)
+recap.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ playback.get(recap).dismissed=true
+ const film=document.createElement('video')
+ film.className='event-full'
+ film.src=recap.href
+ film.poster=recap.querySelector('img').src
+ film.controls=true
+ film.playsInline=true
+ film.setAttribute('aria-label','TIFI x F1 X The Coffee Party in Madrid')
+ $('#inside').replaceChildren(film)
+ viewer.addEventListener('close',()=>{film.pause();film.remove()},{once:true})
+ viewer.showModal()
+ film.play().catch(()=>{})
+})
 function displayPosts(posts){
  const featured=posts.find(p=>p.code===pinned)||initialPosts.find(p=>p.code===pinned)
  const excluded=new Set([pinned,montreal.code,'DhOSutknVkU'])
