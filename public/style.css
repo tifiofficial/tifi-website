@@ -79,16 +79,32 @@ article button:hover img,.tiles a:hover img{transform:scale(1.08)}
 .links{gap:0 16px;flex-wrap:wrap}
 #picks:not(.all) article:nth-child(n+4){display:none}
 #platforms{margin-top:12px}
-.still,.collab{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}
-.still img,.collab img{height:100%;opacity:.8;transition:opacity .4s}
-.still:after,.collab:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-left:14px solid white;border-block:9px solid transparent;filter:drop-shadow(0 1px 5px black)}
-#videos a:hover,#videos a:hover img,.collab:hover img{color:white;opacity:1}
+.still{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}
+.still img{height:100%;opacity:.8;transition:opacity .4s}
+.still:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-left:14px solid white;border-block:9px solid transparent;filter:drop-shadow(0 1px 5px black)}
+#videos a:hover,#videos a:hover img{color:white;opacity:1}
 .tiles{grid-template-columns:repeat(6,1fr);gap:8px}
 .tiles a{overflow:hidden}
 .tiles img{object-position:center 27%}
 .line{padding-top:20px}
 p,.contact a{font-size:.875rem}
-.collab{width:min(100%,480px)}
+.madrid{display:grid;grid-template-columns:minmax(235px,1fr) 1.54fr minmax(290px,1fr);align-items:center;gap:clamp(18px,3vw,48px)}
+.event-info h3{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.2}
+.event-info p{line-height:1.75;margin:14px 0 24px}
+.event-info .outline{display:inline-block;padding:12px 16px;color:var(--ice)}
+.event-poster{display:block;cursor:zoom-in}
+.event-poster img{height:auto;border-radius:6px}
+.event-reel{width:100%;container-type:inline-size}
+.madrid iframe{display:block;width:100%;height:calc(125cqw + 210px);border:0;border-radius:6px}
+@media(max-width:1080px){
+ .madrid{grid-template-columns:1.4fr 1fr}
+ .event-info{grid-column:1/-1}
+}
+@media(max-width:750px){
+ .madrid{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .event-info{width:100%}
+ .event-poster,.event-reel{max-width:440px}
+}
 .contact{grid-template-columns:1fr 1fr;gap:40px}
 .contact .label:not(:first-child){margin-top:16px}
 .contact p{margin:4px 0 12px}
