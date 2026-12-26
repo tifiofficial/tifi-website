@@ -54,7 +54,8 @@ section.wrap>h2,section.wrap>.row:first-child{margin-bottom:24px}
 .filters{padding:40px 0 24px}
 .filters button{color:#a9c8e4}
 .past{margin-bottom:10px}
-#shows,.line,footer{border-top:1px solid var(--line)}
+.tour-group+.tour-group{margin-top:36px}
+.tour-group details:first-of-type,.line,footer{border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
 summary{display:grid;grid-template-columns:96px auto 112px;align-items:center;gap:16px;cursor:pointer;padding:16px 0;text-transform:uppercase}
 summary::-webkit-details-marker{display:none}

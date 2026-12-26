@@ -25,15 +25,49 @@ hero.ontouchend=e=>{let t=e.changedTouches[0];if(Math.abs(t.clientX-start.client
 function scrollHeader(){$('header').classList.toggle('solid',scrollY>30)}
 window.addEventListener('scroll',scrollHeader);scrollHeader()
 const dates=[
-['23 May','Montréal','Canada','Palma · Canadian Grand Prix weekend with DJ Zo','2026'],
-['21 May','Montréal','Canada','Palma · Canadian Grand Prix weekend with JP Sikias','2026'],
-['09 Aug','Rhodes','Greece','NOR Club · Red Lights with VGS and Mike-T','2025']]
-$('#shows').innerHTML=dates.map(([date,city,country,venue,year])=>`<details data-area="${country==='Canada'?'North America':'Europe'}"><summary><b>${date}</b><div><b>${city}</b><span>${country}</span></div><em>Info</em></summary><p>${venue}<br>${date} ${year} · ${city}, ${country}</p></details>`).join('')
+ ['2026-12-31','Miami','USA','Palm Tree Club Miami · NYE with FISHER','America/New_York'],
+ ['2026-11-12','Toronto','Canada','Future with Rivo','America/Toronto'],
+ ['2026-09-17','New York','USA','Gospël','America/New_York'],
+ ['2026-09-11','Madrid','Spain','TIFI x F1 X The Coffee Party · Acid Bakehouse','Europe/Madrid'],
+ ['2026-09-06','Toronto','Canada','Taraka with Gordo x Drake at Port Lands','America/Toronto'],
+ ['2026-08-15','Pointe-Calumet','Canada','Beachclub with Levi','America/Toronto'],
+ ['2026-05-23','Montréal','Canada','Palma · Canadian Grand Prix weekend','America/Toronto'],
+ ['2025-08-09','Rhodes','Greece','NOR Club · Red Lights with VGS and Mike-T','Europe/Athens']
+]
 const filters=document.querySelectorAll('.filters button')
+const tourDate=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'})
+const localDates=new Map(dates.map(row=>[row[4],new Intl.DateTimeFormat('sv-SE',{timeZone:row[4]})]))
+let tourState=''
+function renderShows(){
+ const now=new Date()
+ const area=$('.filters [aria-pressed="true"]').textContent
+ const upcoming=[],past=[]
+ for(const row of dates){
+  const [date,,country,,zone]=row
+  const region=['Canada','USA'].includes(country)?'North America':'Europe'
+  if(area!=='All'&&area!==region)continue
+  const group=date>=localDates.get(zone).format(now)?upcoming:past
+  group.push(row)
+ }
+ const state=area+':'+upcoming.length
+ if(state===tourState)return
+ tourState=state
+ function group(label,rows){
+  if(!rows.length)return ''
+  return '<div class="tour-group"><h3 class="past">'+label+'</h3>'+rows.map(([iso,city,country,venue])=>{
+   const day=tourDate.format(new Date(iso))
+   return `<details><summary><b><time datetime="${iso}">${day}</time></b><div><b>${city}</b><span>${country}</span></div><em>Info</em></summary><p>${venue}<br>${day} ${iso.slice(0,4)} · ${city}, ${country}</p></details>`
+  }).join('')+'</div>'
+ }
+ $('#shows').innerHTML=group('Upcoming shows',upcoming.reverse())+group('Past shows',past)
+}
 filters.forEach(b=>b.onclick=()=>{
  filters.forEach(x=>x.setAttribute('aria-pressed',x===b))
- document.querySelectorAll('details').forEach(row=>row.hidden=b!==filters[0]&&b.textContent!==row.dataset.area)
+ renderShows()
 })
+renderShows()
+setInterval(renderShows,60000)
+document.addEventListener('visibilitychange',renderShows)
 const releases=[
 ['All I Need','TIFI & Singhara',1858945565,'track/5yh1aT2FLapFm70els0F3E','B0G59RYKMQ'],
 ['Fall For You','TIFI',1824421066,'track/1NZrLNZP6KmPnpEjcI7089','B0FGDWK7B3'],
