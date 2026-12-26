@@ -32,7 +32,6 @@ const dates=[
  ['2026-09-06','Toronto','Canada','Taraka with Gordo x Drake at Port Lands','America/Toronto'],
  ['2026-08-15','Pointe-Calumet','Canada','Beachclub with Levi','America/Toronto'],
  ['2026-05-23','Montréal','Canada','Palma · Canadian Grand Prix weekend','America/Toronto'],
- ['2025-08-09','Rhodes','Greece','NOR Club · Red Lights with VGS and Mike-T','Europe/Athens']
 ]
 const filters=document.querySelectorAll('.filters button')
 const tourDate=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'})
