@@ -89,7 +89,7 @@ article button:hover img,.tiles a:hover img{transform:scale(1.08)}
 .line{padding-top:20px}
 p,.contact a{font-size:.875rem}
 .madrid{display:grid;grid-template-columns:minmax(235px,1fr) 1.54fr minmax(290px,1fr);align-items:center;gap:clamp(18px,3vw,48px)}
-.event-info h3{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.2}
+.event-info h3{text-transform:none;text-wrap:balance;font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.2}
 .event-info p{line-height:1.75;margin:14px 0 24px}
 .event-info .outline{display:inline-block;padding:12px 16px;color:var(--ice)}
 .event-poster{display:block;cursor:zoom-in}
