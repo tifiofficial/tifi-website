@@ -28,7 +28,7 @@ const dates=[
  ['2026-12-31','Miami','USA','Palm Tree Club Miami · NYE with FISHER','America/New_York'],
  ['2026-11-12','Toronto','Canada','Future with Rivo','America/Toronto'],
  ['2026-09-17','New York','USA','Gospël','America/New_York'],
- ['2026-09-11','Madrid','Spain','TIFI x F1 X The Coffee Party · Acid Bakehouse','Europe/Madrid'],
+ ['2026-09-11','Madrid','Spain','TIFI x Formula 1 X The Coffee Party · Acid Bakehouse','Europe/Madrid'],
  ['2026-09-06','Toronto','Canada','Taraka with Gordo x Drake at Port Lands','America/Toronto'],
  ['2026-08-15','Pointe-Calumet','Canada','Beachclub with Levi','America/Toronto'],
  ['2026-05-23','Montréal','Canada','Palma · Canadian Grand Prix weekend','America/Toronto'],
@@ -314,7 +314,7 @@ recap.addEventListener('click',event=>{
  film.poster=recap.querySelector('img').src
  film.controls=true
  film.playsInline=true
- film.setAttribute('aria-label','TIFI x F1 X The Coffee Party in Madrid')
+ film.setAttribute('aria-label','TIFI x Formula 1 X The Coffee Party in Madrid')
  $('#inside').replaceChildren(film)
  viewer.addEventListener('close',()=>{film.pause();film.remove()},{once:true})
  viewer.showModal()
